@@ -1,3 +1,4 @@
+import { readCredential } from "./credentials.js";
 import {
   GraphAdArchiveResponseSchema,
   type ConfigResult,
@@ -216,7 +217,8 @@ export class MetaAdLibraryClient {
 export function loadConfigFromEnv(): MetaAdLibraryClientConfig {
   return {
     apiBaseUrl: Bun.env.META_AD_LIBRARY_API_BASE_URL,
-    accessToken: Bun.env.META_AD_LIBRARY_ACCESS_TOKEN ?? Bun.env.META_ACCESS_TOKEN,
+    accessToken:
+      readCredential("META_AD_LIBRARY_ACCESS_TOKEN") ?? readCredential("META_ACCESS_TOKEN"),
     userAgent: Bun.env.META_AD_LIBRARY_USER_AGENT,
     requestTimeoutMs: parsePositiveInteger(Bun.env.META_AD_LIBRARY_REQUEST_TIMEOUT_MS, 15_000),
   };
